@@ -11,5 +11,11 @@ fn main() {
 
     let top = widgets_dock::dock_panel(300, 200, 2, 50, 100);
     assert(top.ok && top.center_w == 300 && top.center_h == 150);
+    assert(widgets_dock::dock_diagnostic(0) == "ok");
+    assert(widgets_dock::dock_diagnostic(1) == "invalid_dock_side_or_size");
+    assert(widgets_dock::dock_diagnostic(2) == "center_workspace_starved");
+    assert(widgets_dock::dock_diagnostic(99) == "unknown_error");
+    let cov_r_1 = widgets_dock::dock_panel(0, 200, 0, 80, 100);
+    assert(!cov_r_1.ok && cov_r_1.rc == 1);
     print("E2E OK");
 }
