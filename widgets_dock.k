@@ -1,7 +1,7 @@
 namespace widgets_dock;
 
 import std;
-import .internal.core;
+import .internal.widgets_dock_core;
 
 struct DockResult {
     ok:       bool = false,
@@ -22,8 +22,8 @@ fn dock_panel(vp_w: i64, vp_h: i64, side: i64, panel_size: i64, min_center: i64)
     if vp_w <= 0 || vp_h <= 0 || side < 0 || side > 3 || panel_size <= 0 || min_center <= 0 {
         return DockResult { ok: false, rc: 1, .. };
     }
-    let rem_w = if core::is_horizontal_side(side) { vp_w - panel_size } else { vp_w };
-    let rem_h = if core::is_horizontal_side(side) { vp_h } else { vp_h - panel_size };
+    let rem_w = if widgets_dock_core::is_horizontal_side(side) { vp_w - panel_size } else { vp_w };
+    let rem_h = if widgets_dock_core::is_horizontal_side(side) { vp_h } else { vp_h - panel_size };
     if rem_w < min_center || rem_h < min_center {
         return DockResult { ok: false, rc: 2, .. };
     }
