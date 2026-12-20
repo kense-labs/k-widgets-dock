@@ -1,6 +1,6 @@
 # k-widgets-dock
 
-K1235 · 停靠面板 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1235 · 停靠面板 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 四向停靠面板布局分配器，从工作区扣减停靠边区域并保证中心主视图保留最小可用尺寸。
 
@@ -11,7 +11,7 @@ K1235 · 停靠面板 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import widgets_dock;`：
 
 ```sh
-k add kense-labs/k-widgets-dock --version "^0.1.0"
+k add kense-labs/k-widgets-dock --version "^0.1.1"
 k lock
 k audit
 ```
