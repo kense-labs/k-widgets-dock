@@ -1,0 +1,15 @@
+import std;
+import widgets_dock from "..";
+
+fn main() {
+    let r = widgets_dock::dock_panel(300, 200, 0, 80, 100);
+    assert(r.ok && r.center_w == 220 && r.center_h == 200);
+
+    let e = widgets_dock::dock_panel(300, 200, 3, 120, 100);
+    assert(!e.ok && e.rc == 2);
+    assert(widgets_dock::dock_diagnostic(e.rc) == "center_workspace_starved");
+
+    let top = widgets_dock::dock_panel(300, 200, 2, 50, 100);
+    assert(top.ok && top.center_w == 300 && top.center_h == 150);
+    print("E2E OK");
+}
