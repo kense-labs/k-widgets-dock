@@ -10,7 +10,7 @@ struct DockResult {
     center_h: i64  = 0,
 }
 
-fn dock_diagnostic(rc: i64) -> const u8[:] {
+inline fn dock_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_dock_side_or_size"; }
     if rc == 2 { return "center_workspace_starved"; }
@@ -18,7 +18,7 @@ fn dock_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // side: 0=left, 1=right, 2=top, 3=bottom
-fn dock_panel(vp_w: i64, vp_h: i64, side: i64, panel_size: i64, min_center: i64) -> DockResult {
+inline fn dock_panel(vp_w: i64, vp_h: i64, side: i64, panel_size: i64, min_center: i64) -> DockResult {
     if vp_w <= 0 || vp_h <= 0 || side < 0 || side > 3 || panel_size <= 0 || min_center <= 0 {
         return DockResult { ok: false, rc: 1, .. };
     }
